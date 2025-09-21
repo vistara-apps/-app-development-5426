@@ -20,26 +20,26 @@ export default {
         'lg': '12px',
         'xl': '16px',
       },
-      boxShadow: {
-        'card': '0 4px 12px hsla(210, 30%, 15%, 0.08)',
-        'modal': '0 8px 24px hsla(210, 30%, 15%, 0.16)',
-      },
       spacing: {
         'sm': '4px',
         'md': '8px',
         'lg': '16px',
         'xl': '24px',
       },
+      boxShadow: {
+        'card': '0 4px 12px hsla(210, 30%, 15%, 0.08)',
+        'modal': '0 8px 24px hsla(210, 30%, 15%, 0.16)',
+      },
       animation: {
         'fade-in': 'fadeIn 200ms cubic-bezier(0.4, 0, 0.2, 1)',
-        'slide-up': 'slideUp 200ms cubic-bezier(0.4, 0, 0.2, 1)',
+        'slide-in': 'slideIn 300ms cubic-bezier(0.4, 0, 0.2, 1)',
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
-        slideUp: {
+        slideIn: {
           '0%': { transform: 'translateY(10px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },

@@ -1,25 +1,41 @@
 import React, { useState, useEffect } from 'react'
-import Header from './components/Header'
 import Sidebar from './components/Sidebar'
-import MainWorkspace from './components/MainWorkspace'
-import { UserProvider } from './contexts/UserContext'
-import { EssayProvider } from './contexts/EssayContext'
+import MainContent from './components/MainContent'
+import { EssayProvider } from './context/EssayContext'
+import { OpenAIProvider } from './context/OpenAIContext'
 
 function App() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [activeTab, setActiveTab] = useState('outline')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <UserProvider>
+    <OpenAIProvider>
       <EssayProvider>
-        <div className="min-h-screen bg-bg">
-          <Header onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-          <div className="flex h-[calc(100vh-64px)]">
-            <Sidebar isOpen={sidebarOpen} />
-            <MainWorkspace sidebarOpen={sidebarOpen} />
-          </div>
+        <div className="min-h-screen bg-bg flex">
+          {/* Mobile overlay */}
+          {sidebarOpen && (
+            <div 
+              className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+              onClick={() => setSidebarOpen(false)}
+            />
+          )}
+          
+          {/* Sidebar */}
+          <Sidebar 
+            activeTab={activeTab} 
+            setActiveTab={setActiveTab}
+            isOpen={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+          />
+          
+          {/* Main Content */}
+          <MainContent 
+            activeTab={activeTab}
+            onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
+          />
         </div>
       </EssayProvider>
-    </UserProvider>
+    </OpenAIProvider>
   )
 }
 

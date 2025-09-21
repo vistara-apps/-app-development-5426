@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: hsl(210 25% 89%);
+  }
+  
+  body {
+    color: hsl(210 30% 15%);
+    background: hsl(210 45% 98%);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary/90 px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface text-text border border-border hover:bg-bg px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+  
+  .btn-outline {
+    @apply border border-primary text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+  
+  .card {
+    @apply bg-surface rounded-lg border border-border shadow-card;
+  }
+  
+  .input {
+    @apply w-full px-3 py-2 border border-border rounded-md bg-surface text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors duration-200;
+  }
+  
+  .textarea {
+    @apply input min-h-[120px] resize-y;
+  }
+}
